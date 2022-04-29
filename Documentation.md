@@ -2,6 +2,8 @@
 
 ## Code explanation
 
+### Setup
+
 This function is loaded once when raspberry pico boots.
 ```c
 void setup() 
@@ -22,4 +24,4 @@ void loop()
 }
 ```
 
-## Inside loop function
+### Inside loop function
