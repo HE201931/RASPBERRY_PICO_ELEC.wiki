@@ -13,7 +13,7 @@ https://github.com/earlephilhower/arduino-pico/releases/download/global/package_
 * Download the .ino file from repository
 * Upload it on raspberry pico
 
-### Serial data
+### Serial data communication 
 
 * Download Visual Studio 2022 (Community Edition)
 * Install C# componenents (with .NET 4.8)
