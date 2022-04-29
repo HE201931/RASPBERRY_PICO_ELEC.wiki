@@ -12,3 +12,12 @@ void setup()
   EEPROM.begin(512);
 }
 ```
+
+This function is called every x seconds depending on delay value
+
+```c
+void loop() 
+{
+  //Code here...
+}
+```
