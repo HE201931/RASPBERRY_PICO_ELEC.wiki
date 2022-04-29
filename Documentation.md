@@ -43,6 +43,7 @@ This function is called every x seconds depending on delay value
 void loop() 
 {
   //Code here...
+  delay(x);
 }
 ```
 
