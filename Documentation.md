@@ -21,3 +21,5 @@ void loop()
   //Code here...
 }
 ```
+
+## Inside loop function
