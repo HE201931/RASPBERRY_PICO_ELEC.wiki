@@ -20,3 +20,6 @@ https://github.com/earlephilhower/arduino-pico/releases/download/global/package_
 * Download the "Elec" folder containing Visual Studio C# code 
 * Open .sln file with Visual Studio 2022
 * Compile in "Release Mode"
+
+## Sources
+[tomshardware](https://www.tomshardware.com/how-to/program-raspberry-pi-pico-with-arduino-ide)
