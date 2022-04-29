@@ -48,5 +48,16 @@ void loop()
 
 ### Inside loop function
 ```c
+get_limit_distance(); //Get saved distance located in emulated EEPROM
 
+//Initiates a distance measurement by sending a 10µs HIGH pulse on the TRIGGER pin
+digitalWrite(TRIGGER_PIN, HIGH);
+delayMicroseconds(10);
+digitalWrite(TRIGGER_PIN, LOW);
+
+//Measures the time between the ultrasound pulse and its echo (if available)
+long measure = pulseIn(ECHO_PIN, HIGH, MEASURE_TIMEOUT);
+
+//Calculating distance from measured time
+float distance_mm = measure / 2.0 * SOUND_SPEED;
 ```
