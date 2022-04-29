@@ -3,7 +3,9 @@
 ### Arduino
 
 * Download Arduino IDE
-* Go to preferences-> Additional Boards Manager and add the following url : ```https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+* Go to preferences-> Additional Boards Manager and add the following url : 
+```
+https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
 ```
 * Go to tools -> Boards Manager and type pico
 * Choose "Raspberry Pi Pico/RP2040"
