@@ -46,6 +46,7 @@ void setup()
   digitalWrite(TRIGGER_PIN, LOW);
   pinMode(ECHO_PIN, INPUT);
  
+  //read distance limit written in emulated eeprom
   get_limit_distance();
 }
 ```
@@ -54,12 +55,15 @@ void setup()
 ```c
 void loop()
 {
+  //Initiates a distance measurement by sending a 10µs HIGH pulse to the TRIGGER pin
   digitalWrite(TRIGGER_PIN, HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIGGER_PIN, LOW);
   
+  //Measures the time between the ultrasound pulse and its echo (if available)
   long measure = pulseIn(ECHO_PIN, HIGH, MEASURE_TIMEOUT);
    
+  //Calculating distance from measured time
   float distance_mm = measure / 2.0 * SOUND_SPEED;
 
   if(distance_mm <= current_distance_limit)
