@@ -22,4 +22,4 @@ https://github.com/earlephilhower/arduino-pico/releases/download/global/package_
 * Compile in "Release Mode" or debug the app
 
 ## Sources
-Arduino : [tomshardware](https://www.tomshardware.com/how-to/program-raspberry-pi-pico-with-arduino-ide) : consulted on 29 April (last time)
+* [tomshardware](https://www.tomshardware.com/how-to/program-raspberry-pi-pico-with-arduino-ide)
