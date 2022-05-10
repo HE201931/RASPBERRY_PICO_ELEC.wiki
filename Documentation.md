@@ -141,8 +141,112 @@ void loop()
   send_mm_distance(distance_mm);
 }
 ```
+### Miscellaneous functions
+```c
+int parse_mm(int mm_received)
+{
+  int cm = mm_received / 10;
+  if(cm < 100)
+  {
+    int dizaine = cm / 10;
+    int unite = cm - (dizaine * 10);
+    affiche_chiffre_7seg(dizaine , 0);
+    digitalWrite(ALIM_SEG_1, LOW);
+    digitalWrite(ALIM_SEG_2, HIGH);
+    delay(20);//25
+    affiche_chiffre_7seg(unite , 0);
+    digitalWrite(ALIM_SEG_1, HIGH);
+    digitalWrite(ALIM_SEG_2, LOW);
+  }
+  if(cm >= 100)
+  {
+    int unite = cm / 100;//M
+    int reste = (cm % 100) /10;
+    affiche_chiffre_7seg(unite , 1);
+    digitalWrite(ALIM_SEG_1, LOW);
+    digitalWrite(ALIM_SEG_2, HIGH);
+    delay(20);//25
+    affiche_chiffre_7seg(reste , 0);
+    digitalWrite(ALIM_SEG_1, HIGH);
+    digitalWrite(ALIM_SEG_2, LOW);
+  }
+  return 0;
+}
+int send_mm_distance(int mm_distance)
+{
+  byte buffer_return[9];
+  buffer_return[0] = GET_DISTANCE_CAPTED;
+  buffer_return[1] = (mm_distance >> 24) & 0xFF;
+  buffer_return[2] = (mm_distance >> 16) & 0xFF;
+  buffer_return[3] = (mm_distance >> 8) & 0xFF;
+  buffer_return[4] = (mm_distance >> 0) & 0xFF;
+
+  Serial.write(buffer_return, 9);
+  Serial.flush();  
+  
+  return 9;  
+}
+
+void set_limit_distance(byte new_distance[4])
+{
+  EEPROM.write(address_b1, new_distance[0]);
+  EEPROM.write(address_b2, new_distance[1]);
+  EEPROM.write(address_b3, new_distance[2]);
+  EEPROM.write(address_b4, new_distance[3]);  
+  EEPROM.commit();
+  get_limit_distance();
+}
+
+void get_limit_distance()
+{
+  current_distance_limit = (uint32_t) EEPROM.read(address_b1) << 24;
+  current_distance_limit |=  (uint32_t) EEPROM.read(address_b2) << 16;
+  current_distance_limit |= (uint32_t) EEPROM.read(address_b3) << 8;
+  current_distance_limit |= (uint32_t) EEPROM.read(address_b4); 
+
+  get_current_limit_distance();
+}
+
+int get_current_limit_distance()
+{
+  byte buffer_return[5];
+  buffer_return[0] = GET_LIMIT_DISTANCE;
+  buffer_return[1] = (current_distance_limit >> 24) & 0xFF;
+  buffer_return[2] = (current_distance_limit >> 16) & 0xFF;
+  buffer_return[3] = (current_distance_limit >> 8) & 0xFF;
+  buffer_return[4] = (current_distance_limit >> 0) & 0xFF;
+  
+  Serial.write(buffer_return, 5);
+  Serial.flush();  
+  
+  return 5;  
+}
+
+int send_text_serial_port(String text)
+{  
+    int buffer_return_size = 2 + text.length();
+
+    int buffer_string_size = text.length() + 1;
+    
+    byte buffer_return[buffer_return_size];
+
+    byte buffer_string[buffer_string_size];
+    
+    text.getBytes(buffer_string, buffer_string_size);
+    
+    buffer_return[0] = SEND_TEXT;
+
+    for(int i = 0; i < buffer_string_size ; i++)
+       buffer_return[i + 1] = buffer_string[i];
+
+    Serial.write(buffer_return, buffer_return_size);
+    Serial.flush();  
+    return buffer_return_size;
+}
+```
 ### Sources 
 
 * [carnetdumaker](https://www.carnetdumaker.net/articles/mesurer-une-distance-avec-un-capteur-ultrason-hc-sr04-et-une-carte-arduino-genuino/)
 * [carnetdumaker](https://www.carnetdumaker.net/articles/utiliser-un-afficheur-7-segments-avec-une-carte-arduino-genuino/)
 * [forum.arduino.cc](https://forum.arduino.cc/t/convert-a-float-to-a-series-of-bytes/176165/2)
+* [Arduino emulated eeprom samples](https://github.com/earlephilhower/arduino-pico/tree/master/libraries/EEPROM/examples)
