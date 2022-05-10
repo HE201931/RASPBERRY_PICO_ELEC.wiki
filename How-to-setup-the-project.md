@@ -16,10 +16,10 @@ https://github.com/earlephilhower/arduino-pico/releases/download/global/package_
 ### Serial data communication 
 
 * Download Visual Studio 2022 (Community Edition)
-* Install C# componenents (with .NET 4.8)
-* Download the "Elec" folder containing Visual Studio C# code 
-* Open .sln file with Visual Studio 2022
-* Compile in "Release Mode"
+* Install C# components (with .NET 4.8)
+* Download or clone this rep
+* Open "Elec.sln" file in interface folder
+* Compile in "Release Mode" or debug the app
 
 ## Sources
 Arduino : [tomshardware](https://www.tomshardware.com/how-to/program-raspberry-pi-pico-with-arduino-ide) : consulted on 29 April (last time)
