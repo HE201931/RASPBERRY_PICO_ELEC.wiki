@@ -2,6 +2,30 @@
 
 ## Code explanation
 
+### Global variables
+
+```c
+//This enumeration exists in C# code (interface) and is used as header to parse data flowing on serial port
+enum PAYLOAD_HELPER : byte
+{
+  GET_DISTANCE_CAPTED =   0,
+  SEND_TEXT =             1,
+  GET_LIMIT_DISTANCE =    2,
+  SET_LIMIT_DISTANCE =    3  
+};
+
+//Address of boundary distance in eeprom
+const int address_b1 = 0x0;
+const int address_b2 = 0x1;
+const int address_b3 = 0x2;
+const int address_b4 = 0x3;
+
+//This is initialized to 870 mm and is assigned on setup function (with eeprom)
+uint32_t current_distance_limit = 870;
+
+//Buffer to read data coming on serial port
+byte data[SERIAL_BUFFER_SIZE];
+```
 ### Setup (This function is loaded once when raspberry pico boots)
 
 ```c
