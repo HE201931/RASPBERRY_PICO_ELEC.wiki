@@ -2,9 +2,8 @@
 
 ## Code explanation
 
-### Setup
+### Setup (This function is loaded once when raspberry pico boots)
 
-This function is loaded once when raspberry pico boots.
 ```c
 void setup()
 { 
