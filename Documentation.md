@@ -6,60 +6,102 @@
 
 This function is loaded once when raspberry pico boots.
 ```c
-void setup() 
-{
-  //Set bauds rate for serial communication
+void setup()
+{ 
+  //Initialize serial port
   Serial.begin(115200);
-  //Set EEPROM (emulated) size (in bytes)
+  //Initialize emulated eeprom
   EEPROM.begin(512);
+  //Most of lines below initialze pins of seven-segment display
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(RED_LED, OUTPUT);
 
-  //Reset all pins
+  digitalWrite(GREEN_LED, LOW);
+  digitalWrite(RED_LED, LOW);
+
+  pinMode(ALIM_SEG_1, OUTPUT);// PIN32 GP27 ALIM1 = AFFICHER 1 
+  digitalWrite(ALIM_SEG_1, LOW);
+
+  pinMode(ALIM_SEG_2, OUTPUT);// PIN34 GP28 ALIM2 = AFFICHER 2
+  digitalWrite(ALIM_SEG_2, HIGH);
+  
   pinMode(PIN_SEGMENT_A, OUTPUT);
-  digitalWrite(PIN_SEGMENT_A, LOW);
+  digitalWrite(PIN_SEGMENT_A, HIGH); 
   pinMode(PIN_SEGMENT_B, OUTPUT);
-  digitalWrite(PIN_SEGMENT_B, LOW);
+  digitalWrite(PIN_SEGMENT_B, HIGH);
   pinMode(PIN_SEGMENT_C, OUTPUT);
-  digitalWrite(PIN_SEGMENT_C, LOW);
+  digitalWrite(PIN_SEGMENT_C, HIGH);
   pinMode(PIN_SEGMENT_D, OUTPUT);
-  digitalWrite(PIN_SEGMENT_D, LOW);
+  digitalWrite(PIN_SEGMENT_D, HIGH);
   pinMode(PIN_SEGMENT_E, OUTPUT);
-  digitalWrite(PIN_SEGMENT_E, LOW);
+  digitalWrite(PIN_SEGMENT_E, HIGH);
   pinMode(PIN_SEGMENT_F, OUTPUT);
-  digitalWrite(PIN_SEGMENT_F, LOW);
+  digitalWrite(PIN_SEGMENT_F, HIGH);
   pinMode(PIN_SEGMENT_G, OUTPUT);
-  digitalWrite(PIN_SEGMENT_G, LOW);
+  digitalWrite(PIN_SEGMENT_G, HIGH);
   pinMode(PIN_SEGMENT_DP, OUTPUT);
-  digitalWrite(PIN_SEGMENT_DP, LOW);
+  digitalWrite(PIN_SEGMENT_DP, HIGH);
 
   pinMode(TRIGGER_PIN, OUTPUT);
   digitalWrite(TRIGGER_PIN, LOW);
   pinMode(ECHO_PIN, INPUT);
+ 
+  get_limit_distance();
 }
 ```
 
-This function is called every x seconds depending on delay value
-
+### Loop (This function is called every x seconds depending on delay value)
 ```c
-void loop() 
+void loop()
 {
-  //Code here...
-  delay(x);
+  digitalWrite(TRIGGER_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIGGER_PIN, LOW);
+  
+  long measure = pulseIn(ECHO_PIN, HIGH, MEASURE_TIMEOUT);
+   
+  float distance_mm = measure / 2.0 * SOUND_SPEED;
+
+  if(distance_mm <= current_distance_limit)
+  {
+    digitalWrite(GREEN_LED, LOW); //ROUGE
+    digitalWrite(RED_LED, HIGH);  //VERTE
+    digitalWrite(RED_LED, LOW);  //VERTE
+    delay(20);
+    digitalWrite(11, HIGH);  //VERTE
+  }
+  else
+  {
+    digitalWrite(GREEN_LED, HIGH);
+    digitalWrite(RED_LED, LOW); 
+  }
+
+  parse_mm(distance_mm);
+
+  if(Serial.available() > 0)
+  {
+    int rlen = Serial.readBytes(data, 4096);    
+    PAYLOAD_HELPER payload_type = (PAYLOAD_HELPER)data[0];
+
+    switch(payload_type)
+    {
+      case SEND_TEXT:
+        send_text_serial_port("Arduino");      
+        break;
+        
+      case SET_LIMIT_DISTANCE:
+        set_limit_distance(new byte[4]{data[4], data[3], data[2], data[1]});
+        break;
+
+      case GET_LIMIT_DISTANCE:
+        get_current_limit_distance();
+        break;
+    }
+     memset(data, 0, SERIAL_BUFFER_SIZE);
+  }
+  get_current_limit_distance();
+  delay(20);//25
+  send_mm_distance(distance_mm);
 }
-```
-
-### Inside loop function
-```c
-get_limit_distance(); //Get saved distance located in emulated EEPROM
-
-//Initiates a distance measurement by sending a 10µs HIGH pulse on the TRIGGER pin
-digitalWrite(TRIGGER_PIN, HIGH);
-delayMicroseconds(10);
-digitalWrite(TRIGGER_PIN, LOW);
-
-//Measures the time between the ultrasound pulse and its echo (if available)
-long measure = pulseIn(ECHO_PIN, HIGH, MEASURE_TIMEOUT);
-
-//Calculating distance from measured time
-float distance_mm = measure / 2.0 * SOUND_SPEED;
 
 ```
