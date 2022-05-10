@@ -46,7 +46,7 @@ void setup()
   digitalWrite(TRIGGER_PIN, LOW);
   pinMode(ECHO_PIN, INPUT);
  
-  //read distance limit written in emulated eeprom
+  //read boundary distance written in emulated eeprom
   get_limit_distance();
 }
 ```
@@ -65,7 +65,8 @@ void loop()
    
   //Calculating distance from measured time
   float distance_mm = measure / 2.0 * SOUND_SPEED;
-
+ 
+  //Turn on/off leds depending on boundary distance
   if(distance_mm <= current_distance_limit)
   {
     digitalWrite(GREEN_LED, LOW); //ROUGE
@@ -80,8 +81,10 @@ void loop()
     digitalWrite(RED_LED, LOW); 
   }
 
+  //This function is called to display measure (cm or m) on seven-segment display
   parse_mm(distance_mm);
 
+  //Read serial data and parse them
   if(Serial.available() > 0)
   {
     int rlen = Serial.readBytes(data, 4096);    
@@ -89,23 +92,28 @@ void loop()
 
     switch(payload_type)
     {
+      //This was just for testing the serial port
       case SEND_TEXT:
         send_text_serial_port("Arduino");      
         break;
         
       case SET_LIMIT_DISTANCE:
+        //Write a new boundary distance received from serial port
         set_limit_distance(new byte[4]{data[4], data[3], data[2], data[1]});
         break;
 
       case GET_LIMIT_DISTANCE:
+        //Get the current boundary distance (manually)
         get_current_limit_distance();
         break;
     }
+     //Clean serial buffer
      memset(data, 0, SERIAL_BUFFER_SIZE);
   }
+  //Send the current boundary distance to serial port
   get_current_limit_distance();
   delay(20);//25
+  //Send distance retrieved to serial port
   send_mm_distance(distance_mm);
 }
-
 ```
