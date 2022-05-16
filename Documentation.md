@@ -152,11 +152,11 @@ void loop()
   //Turn on/off leds depending on boundary distance
   if(distance_mm <= current_distance_limit)
   {
-    digitalWrite(GREEN_LED, LOW); //ROUGE
-    digitalWrite(RED_LED, HIGH);  //VERTE
-    digitalWrite(RED_LED, LOW);  //VERTE
+    digitalWrite(GREEN_LED, LOW); //RED
+    digitalWrite(RED_LED, HIGH);  //GREEN
+    digitalWrite(RED_LED, LOW);   //GREEN
     delay(20);
-    digitalWrite(11, HIGH);  //VERTE
+    digitalWrite(11, HIGH);       //GREEN
   }
   else
   {
