@@ -41,7 +41,7 @@
 #define RED_LED 11
 #define GREEN_LED 10
 
-//instructions pré-compilateur (gagner de la mémoire sur la puce) ---> (mots-clés remplacés par la valeur de droite)
+//Pre-processor instruction to avoid memory usage with constants (keywords are replaced with value next to them)
 
 //used to calculate distance measured, float due to distance in milimeters
 const unsigned long MEASURE_TIMEOUT = 25000UL; // 25ms = ~8m à 340m/s
