@@ -246,13 +246,6 @@ int send_text_serial_port(String text)
     return buffer_return_size;
 }
 ```
-
-# Interface
-
-## Code explanation
-
-Commented in source code
-
 # Sources 
 
 |Link|WebSite Name| Date |
