@@ -18,8 +18,11 @@
 
 ```c
 #include <EEPROM.h>
+
+//4096 represent 4Mo used to transfer data on serial port
 #define SERIAL_BUFFER_SIZE 4096
 
+//GP NUMBER !!!
 #define ALIM_SEG_1 27
 #define ALIM_SEG_2 28
 
@@ -38,13 +41,15 @@
 #define RED_LED 11
 #define GREEN_LED 10
 
-//used to calculate distance measured
+//instructions pré-compilateur (gagner de la mémoire sur la puce) ---> (mots-clés remplacés par la valeur de droite)
+
+//used to calculate distance measured, float due to distance in milimeters
 const unsigned long MEASURE_TIMEOUT = 25000UL; // 25ms = ~8m à 340m/s
 
 //used to calculate distance measured
 const float SOUND_SPEED = 340.0 / 1000;
 
-//All states for 7-seg displays
+//All states for 7-seg displays in binary representation
 const byte LUT_ETATS_SEGMENTS[] =
 {
   0b00111111,
@@ -74,13 +79,14 @@ enum PAYLOAD_HELPER : byte
   SET_LIMIT_DISTANCE =    3  
 };
 
-//Address of boundary distance in eeprom
+//Address of boundary distance in eeprom chosen to write limit distance in emulate memory
 const int address_b1 = 0x0;
 const int address_b2 = 0x1;
 const int address_b3 = 0x2;
 const int address_b4 = 0x3;
 
 //This is initialized to 870 mm and is assigned on setup function (with eeprom)
+//first declare when no limit distance in emulate memory
 uint32_t current_distance_limit = 870;
 
 //Buffer to read data coming on serial port
@@ -95,7 +101,9 @@ void setup()
   Serial.begin(115200);
   //Initialize emulated eeprom
   EEPROM.begin(512);
+
   //Most of lines below initialze pins of seven-segment display
+  //OUTPUT --> use to write data (send signal)
   pinMode(GREEN_LED, OUTPUT);
   pinMode(RED_LED, OUTPUT);
 
@@ -108,6 +116,7 @@ void setup()
   pinMode(ALIM_SEG_2, OUTPUT);// PIN34 GP28 ALIM2 = AFFICHER 2
   digitalWrite(ALIM_SEG_2, HIGH);
   
+  //Etats hauts sur les pin's car afficheur 7 segments à cathode commune ! -> si Anode commune, les mettre à LOW
   pinMode(PIN_SEGMENT_A, OUTPUT);
   digitalWrite(PIN_SEGMENT_A, HIGH); 
   pinMode(PIN_SEGMENT_B, OUTPUT);
@@ -127,6 +136,8 @@ void setup()
 
   pinMode(TRIGGER_PIN, OUTPUT);
   digitalWrite(TRIGGER_PIN, LOW);
+
+  //pin who receive data from ultrasound probe
   pinMode(ECHO_PIN, INPUT);
  
   //read boundary distance written in emulated eeprom
@@ -138,7 +149,7 @@ void setup()
 ```c
 void loop()
 {
-  //Initiates a distance measurement by sending a 10µs HIGH pulse to the TRIGGER pin
+  //Initiates a distance measurement by sending a 10µs HIGH pulse to the TRIGGER pin (pulsin() documentation)
   digitalWrite(TRIGGER_PIN, HIGH);
   delayMicroseconds(10);
   digitalWrite(TRIGGER_PIN, LOW);
@@ -202,23 +213,6 @@ void loop()
 ```
 ### Miscellaneous functions
 ```c
-void affiche_chiffre_7seg(byte chiffre, byte dp) 
-{
-  if (chiffre > 15)
-    return;
-
-  byte segments = LUT_ETATS_SEGMENTS[chiffre];
-
-  digitalWrite(PIN_SEGMENT_A, bitRead(segments, 0));
-  digitalWrite(PIN_SEGMENT_B, bitRead(segments, 1));
-  digitalWrite(PIN_SEGMENT_C, bitRead(segments, 2));
-  digitalWrite(PIN_SEGMENT_D, bitRead(segments, 3));
-  digitalWrite(PIN_SEGMENT_E, bitRead(segments, 4));
-  digitalWrite(PIN_SEGMENT_F, bitRead(segments, 5));
-  digitalWrite(PIN_SEGMENT_G, bitRead(segments, 6));
-  digitalWrite(PIN_SEGMENT_DP, dp);
-}
-
 int parse_mm(int mm_received)
 {
   int cm = mm_received / 10;
@@ -248,9 +242,12 @@ int parse_mm(int mm_received)
   }
   return 0;
 }
-
 int send_mm_distance(int mm_distance)
+
+//translation INT to BYTE 
 {
+  
+  //Distraction error could byte buffer return[5];
   byte buffer_return[9];
   buffer_return[0] = GET_DISTANCE_CAPTED;
   buffer_return[1] = (mm_distance >> 24) & 0xFF;
@@ -456,6 +453,5 @@ namespace Elec
 |[forum.arduino.cc](https://forum.arduino.cc/t/convert-a-float-to-a-series-of-bytes/176165/2) |forum.arduino.cc| Last seen : 16-05-2022 : 18h39|
 |[arduino.cc](https://www.arduino.cc/reference/en/language/functions/bits-and-bytes/bitread/) |arduino.cc| Last seen : 16-05-2022 : 18h39|
 |[Arduino emulated eeprom samples](https://github.com/earlephilhower/arduino-pico/tree/master/libraries/EEPROM/examples) |github.com| Last seen : 16-05-2022 : 18h39|
-|[pulseIn Function](https://www.arduino.cc/reference/en/language/functions/advanced-io/pulsein/) |arduino.cc| Last seen : 16-05-2022 : 18h39|
 
 Note : No source for C# code (all has been implemented without help)
