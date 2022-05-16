@@ -250,11 +250,14 @@ int send_text_serial_port(String text)
 
 |Link|WebSite Name| Date |
 |---   |---	| --- |
-|[carnetdumaker](https://www.carnetdumaker.net/articles/mesurer-une-distance-avec-un-capteur-ultrason-hc-sr04-et-une-carte-arduino-genuino/) |carnetdumaker| Last seen : 16-05-2022 : 18h 39|
+|[carnetdumaker](https://www.carnetdumaker.net/articles/mesurer-une-distance-avec-un-capteur-ultrason-hc-sr04-et-une-carte-arduino-genuino/) |carnetdumaker| Last seen : 16-05-2022 : 18h39|
 
-* 
-* [carnetdumaker](https://www.carnetdumaker.net/articles/utiliser-un-afficheur-7-segments-avec-une-carte-arduino-genuino/)
-* [forum.arduino.cc](https://forum.arduino.cc/t/convert-a-float-to-a-series-of-bytes/176165/2)
+| [carnetdumaker](https://www.carnetdumaker.net/articles/utiliser-un-afficheur-7-segments-avec-une-carte-arduino-genuino/)|carnetdumaker| Last seen : 16-05-2022 : 18h39|
+
+|[forum.arduino.cc](https://forum.arduino.cc/t/convert-a-float-to-a-series-of-bytes/176165/2) |forum.arduino.cc| Last seen : 16-05-2022 : 18h39|
+
+
+
 * [arduino.cc](https://www.arduino.cc/reference/en/language/functions/bits-and-bytes/bitread/)
 * [Arduino emulated eeprom samples](https://github.com/earlephilhower/arduino-pico/tree/master/libraries/EEPROM/examples)
 * No source for C# code (all has been implemented without help)
