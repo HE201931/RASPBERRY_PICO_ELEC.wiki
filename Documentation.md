@@ -3,17 +3,69 @@
 ### Full header enumeration
 ![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/9.png?raw=true)
 
+* Note : exception is not defined in arduino enumeration
+
 ### How interface & arduino communicates
 ![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/10.png?raw=true)
 
 ## Arduino (File : sketch_cleaned.ino)
 
 ### Notes
+
 * All functions are not explained (because their names are self-explanatory)
+* 
 
 ### Global variables
 
 ```c
+#include <EEPROM.h>
+#define SERIAL_BUFFER_SIZE 4096
+
+#define ALIM_SEG_1 27//PIN32 GP27 ALIM1
+#define ALIM_SEG_2 28//PIN34 GP28 ALIM2
+
+#define PIN_SEGMENT_A 22// NUM GPIO PAS NUM PIN
+#define PIN_SEGMENT_B 21
+#define PIN_SEGMENT_C 20
+#define PIN_SEGMENT_D 19
+#define PIN_SEGMENT_E 18
+#define PIN_SEGMENT_F 17
+#define PIN_SEGMENT_G 16
+#define PIN_SEGMENT_DP 26
+
+#define TRIGGER_PIN 15
+#define ECHO_PIN 14  
+
+#define RED_LED 11
+#define GREEN_LED 10
+
+//used to calculate distance measured
+const unsigned long MEASURE_TIMEOUT = 25000UL; // 25ms = ~8m à 340m/s
+
+//used to calculate distance measured
+const float SOUND_SPEED = 340.0 / 1000;
+
+//All states for 7-seg displays
+const byte LUT_ETATS_SEGMENTS[] =
+{
+  0b00111111,
+  0b00000110,
+  0b01011011,
+  0b01001111,
+  0b01100110,
+  0b01101101,
+  0b01111101,
+  0b00000111,
+  0b01111111,
+  0b01101111,
+  0b01110111,
+  0b01111100,
+  0b00111001,
+  0b01011110,
+  0b01111001,
+  0b01110001
+};
+
 //This enumeration exists in C# code (interface) and is used as header to parse data flowing on serial port
 enum PAYLOAD_HELPER : byte
 {
