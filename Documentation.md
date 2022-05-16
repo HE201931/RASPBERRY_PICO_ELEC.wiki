@@ -248,6 +248,12 @@ int send_text_serial_port(String text)
 ```
 # How does it works ?
 
+## Schemes 
+
+![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/9.png?raw=true)
+
+![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/10.png?raw=true)
+
 ## Interface 
 
 ### Sending payload
@@ -266,15 +272,38 @@ namespace Elec
 {
     internal class PayloadSender
     {
+        /// <summary>
+        /// Create a delegate type to send payload asynchronously
+        /// </summary>
+        /// <param name="payloadType">Payload type can be text, a query to change boundary distance or to get current boundary distance</param>
+        /// <param name="payload">Raw data : can any type (string, int...) and will be converted to bytes array </param>
+        /// <param name="serialPort">Connected com port</param>
+        /// <returns>Return the type of payload sent</returns>
         private delegate PAYLOAD_HELPER SendPayloadAsync(PAYLOAD_HELPER payloadType, object payload, SerialPort serialPort);
         private SendPayloadAsync sendPayloadAsync;
 
+        /// <summary>
+        /// Constructor with same parameters as delegate declared above
+        /// Constructor calls the method to send payloads asynchronously with delegate style
+        /// </summary>
+        /// <param name="payloadType">Payload type can be text, a query to change boundary distance or to get current boundary distance</param>
+        /// <param name="payload">Raw data : can any type (string, int...) and will be converted to bytes array </param>
+        /// <param name="serialPort">Connected com port</param>
         internal PayloadSender(PAYLOAD_HELPER payloadType, object payload, SerialPort serialPort) 
         {
             sendPayloadAsync = new SendPayloadAsync(BeginPayloadSender);
             sendPayloadAsync.BeginInvoke(payloadType, payload, serialPort, new AsyncCallback(EndPayloadSender), null);
         }
 
+
+        /// <summary>
+        /// This function is used to build the bytes array of full payload
+        /// Full payload means : the header in byte (type of payload) and the raw data (can be any type)
+        /// </summary>
+        /// <param name="payloadType">Payload type can be text, a query to change boundary distance or to get current boundary distance</param>
+        /// <param name="payload">Raw data : can any type (string, int...) and will be converted to bytes array </param>
+        /// <param name="serialPort">Connected com port</param>
+        /// <returns>Return the type of payload sent</returns>
         private PAYLOAD_HELPER BeginPayloadSender(PAYLOAD_HELPER payloadType, object payload, SerialPort serialPort) 
         {
             byte[] fullPayload;
@@ -315,6 +344,10 @@ namespace Elec
             return payloadType;
         }
 
+        /// <summary>
+        /// Callback for asynchronous calls used to send payloads
+        /// </summary>
+        /// <param name="ar">IAsyncResult is an interface to get result from asynchronous calls. (Here type of payloads sent)</param>
         private void EndPayloadSender(IAsyncResult ar) 
         {
             PAYLOAD_HELPER payloadHelper = sendPayloadAsync.EndInvoke(ar);
@@ -322,11 +355,130 @@ namespace Elec
         }
     }
 }
+```
+### Receiving payload
+```csharp
+using System;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+/* 
+|| AUTHOR Arsium ||
+|| github : https://github.com/arsium       ||
+*/
+
+namespace Elec
+{
+    internal class PayloadReceiver
+    {
+        /// <summary>
+        /// Create a delegate type to parse payload asynchronously
+        /// </summary>
+        /// <param name="payload">Full payload in raw bytes array</param>
+        /// <returns></returns>
+        private delegate PAYLOAD_HELPER AsyncPayloadParser(byte[] payload);
+        private AsyncPayloadParser asyncPayloadParser;
+
+        internal static uint currentDistanceLimit = 0;
+        internal string errorLog { get; set; }
+
+        /// <summary>
+        /// Constructor with same parameters as delegate declared above
+        /// Constructor calls the method to parse payloads asynchronously with delegate style
+        /// </summary>
+        /// <param name="payload"></param>
+        internal PayloadReceiver(byte[] payload) 
+        {
+            asyncPayloadParser = new AsyncPayloadParser(BeginPayloadParser);
+            asyncPayloadParser.BeginInvoke(payload, new AsyncCallback(EndPayloadParser), null);
+        }
+
+        /// <summary>
+        /// This function is used to parse raw bytes when a payload is received
+        /// Full payload means : the header in byte (type of payload) and the raw data (can be any type)
+        /// </summary>
+        /// <param name="fullPayload"></param>
+        /// <returns></returns>
+        private PAYLOAD_HELPER BeginPayloadParser(byte[] fullPayload) 
+        {
+            try
+            {
+                PAYLOAD_HELPER payloadHelper = (PAYLOAD_HELPER)fullPayload[0];
+
+                byte[] payload = new byte[fullPayload.Length - 1];
+            
+                Buffer.BlockCopy(fullPayload, 1, payload, 0, fullPayload.Length - 1);
+
+                switch (payloadHelper)
+                {
+                    case PAYLOAD_HELPER.SEND_TEXT:
+                        Task.Run(() => MessageBox.Show(payloadHelper.ToString() + " " + Encoding.UTF8.GetString(payload)));
+                        break;
+
+                    case PAYLOAD_HELPER.SET_LIMIT_DISTANCE:
+                        Task.Run(() => MessageBox.Show(payloadHelper.ToString() + " " + Encoding.UTF8.GetString(payload)));
+                        break;
+
+                    case PAYLOAD_HELPER.GET_LIMIT_DISTANCE:
+                        //https://www.educative.io/edpresso/how-to-convert-an-integer-into-a-specific-byte-array-in-cpp
+                        uint limitDistance = (uint) payload[0] << 24;
+                        limitDistance |= (uint) payload[1] << 16;
+                        limitDistance |= (uint)payload[2] << 8;
+                        limitDistance |= (uint) payload[3];
+                        currentDistanceLimit = limitDistance;
+
+                        Program.main.Invoke((MethodInvoker)(() =>
+                        {
+                            Program.main.label8.Text = $"{limitDistance.ToString()} mm";
+                        }));
+
+                        break;
+
+                    case PAYLOAD_HELPER.GET_DISTANCE_CAPTED:
+                        uint captedDistance = (uint)payload[0] << 24;
+                        captedDistance |= (uint)payload[1] << 16;
+                        captedDistance |= (uint)payload[2] << 8;
+                        captedDistance |= (uint)payload[3];
+
+                        Program.main.Invoke((MethodInvoker)(() =>
+                        {
+                            Program.main.label7.Text = $"Current distance : {captedDistance} mm";
+
+                            if(currentDistanceLimit > captedDistance)
+                                Program.main.guna2Shapes1.FillColor = System.Drawing.Color.Red;
+                            else
+                                Program.main.guna2Shapes1.FillColor = System.Drawing.Color.Green;
+
+                        }));  
+                        break;
+                }
+                return payloadHelper;
+            }
+            catch (Exception ex)
+            {
+                errorLog = ex.ToString();
+                return PAYLOAD_HELPER.EXCEPTION;
+            }
+        }
+
+        /// <summary>
+        /// Callback for asynchronous calls used to parse payloads received
+        /// </summary>
+        /// <param name="ar">IAsyncResult is an interface to get result from asynchronous calls. (Here type of payloads received)</param>
+        private void EndPayloadParser(IAsyncResult ar) 
+        {
+            PAYLOAD_HELPER payloadHelper = asyncPayloadParser.EndInvoke(ar);
+
+           /* if(payloadHelper == PAYLOAD_HELPER.EXCEPTION)
+                Helpers.WriteLog("An error occured : " + errorLog, Program.main.logsRichTextBox, Helpers.ERROR_COLOR);
+            else
+                Helpers.WriteLog("Payload parsed : " + payloadHelper.ToString(), Program.main.logsRichTextBox, Helpers.SUCCESS_COLOR);*/
+        }
+    }
+}
 
 ```
-![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/9.png?raw=true)
-
-![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/10.png?raw=true)
 
 # Sources 
 
