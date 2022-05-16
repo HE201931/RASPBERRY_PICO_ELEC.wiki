@@ -202,6 +202,23 @@ void loop()
 ```
 ### Miscellaneous functions
 ```c
+void affiche_chiffre_7seg(byte chiffre, byte dp) 
+{
+  if (chiffre > 15)
+    return;
+
+  byte segments = LUT_ETATS_SEGMENTS[chiffre];
+
+  digitalWrite(PIN_SEGMENT_A, bitRead(segments, 0));
+  digitalWrite(PIN_SEGMENT_B, bitRead(segments, 1));
+  digitalWrite(PIN_SEGMENT_C, bitRead(segments, 2));
+  digitalWrite(PIN_SEGMENT_D, bitRead(segments, 3));
+  digitalWrite(PIN_SEGMENT_E, bitRead(segments, 4));
+  digitalWrite(PIN_SEGMENT_F, bitRead(segments, 5));
+  digitalWrite(PIN_SEGMENT_G, bitRead(segments, 6));
+  digitalWrite(PIN_SEGMENT_DP, dp);
+}
+
 int parse_mm(int mm_received)
 {
   int cm = mm_received / 10;
@@ -231,6 +248,7 @@ int parse_mm(int mm_received)
   }
   return 0;
 }
+
 int send_mm_distance(int mm_distance)
 {
   byte buffer_return[9];
