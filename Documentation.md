@@ -1,6 +1,10 @@
-# Arduino
+## Schemes 
 
-## Code explanation
+![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/9.png?raw=true)
+
+![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/10.png?raw=true)
+
+## Arduino
 
 ### Notes
 * All functions are not explained (because their names are self-explanatory)
@@ -246,14 +250,6 @@ int send_text_serial_port(String text)
     return buffer_return_size;
 }
 ```
-# How does it works ?
-
-## Schemes 
-
-![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/9.png?raw=true)
-
-![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/10.png?raw=true)
-
 ## Interface 
 
 ### Sending payload
