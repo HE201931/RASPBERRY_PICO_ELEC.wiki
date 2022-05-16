@@ -246,6 +246,10 @@ int send_text_serial_port(String text)
     return buffer_return_size;
 }
 ```
+# How does it works ?
+
+
+
 # Sources 
 
 |Link|WebSite Name| Date |
