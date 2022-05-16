@@ -291,8 +291,7 @@ namespace Elec
         /// <param name="serialPort">Connected com port</param>
         internal PayloadSender(PAYLOAD_HELPER payloadType, object payload, SerialPort serialPort) 
         {
-            sendPayloadAsync = new SendPayloadAsync(BeginPayloadSender);
-            sendPayloadAsync.BeginInvoke(payloadType, payload, serialPort, new AsyncCallback(EndPayloadSender), null);
+          //See code to see full function implementation
         }
 
 
@@ -306,42 +305,7 @@ namespace Elec
         /// <returns>Return the type of payload sent</returns>
         private PAYLOAD_HELPER BeginPayloadSender(PAYLOAD_HELPER payloadType, object payload, SerialPort serialPort) 
         {
-            byte[] fullPayload;
-            switch (payloadType) 
-            {
-                case PAYLOAD_HELPER.SEND_TEXT:
-                    byte[] textByte = Encoding.UTF8.GetBytes(payload.ToString());
-                    fullPayload = new byte[textByte.Length + 1];
-
-                    fullPayload[0] = (byte)PAYLOAD_HELPER.SEND_TEXT;
-                    Array.Copy(textByte, 0, fullPayload, 1, textByte.Length);
-                    lock (serialPort) 
-                    {
-                        serialPort.Write(fullPayload, 0, fullPayload.Length);
-                    }
-                    break;
-
-                case PAYLOAD_HELPER.SET_LIMIT_DISTANCE:
-                    byte[] intByte = BitConverter.GetBytes(int.Parse(payload.ToString()));
-                    fullPayload = new byte[intByte.Length + 1];
-                    fullPayload[0] = (byte)PAYLOAD_HELPER.SET_LIMIT_DISTANCE;
-                    Array.Copy(intByte, 0, fullPayload, 1, intByte.Length);
-                    lock (serialPort)
-                    {
-                        serialPort.Write(fullPayload, 0, fullPayload.Length);
-                    }
-                    break;
-
-                case PAYLOAD_HELPER.GET_LIMIT_DISTANCE:
-                    fullPayload = new byte[1];
-                    fullPayload[0] = (byte)PAYLOAD_HELPER.GET_LIMIT_DISTANCE;
-                    lock (serialPort)
-                    {
-                        serialPort.Write(fullPayload, 0, fullPayload.Length);
-                    }
-                    break;
-            }
-            return payloadType;
+          //See code to see full function implementation
         }
 
         /// <summary>
@@ -350,8 +314,7 @@ namespace Elec
         /// <param name="ar">IAsyncResult is an interface to get result from asynchronous calls. (Here type of payloads sent)</param>
         private void EndPayloadSender(IAsyncResult ar) 
         {
-            PAYLOAD_HELPER payloadHelper = sendPayloadAsync.EndInvoke(ar);
-            Helpers.WriteLog("Payload send : " + payloadHelper.ToString(), Program.main.logsRichTextBox, Helpers.SUCCESS_COLOR);
+          //See code to see full function implementation
         }
     }
 }
@@ -390,8 +353,7 @@ namespace Elec
         /// <param name="payload"></param>
         internal PayloadReceiver(byte[] payload) 
         {
-            asyncPayloadParser = new AsyncPayloadParser(BeginPayloadParser);
-            asyncPayloadParser.BeginInvoke(payload, new AsyncCallback(EndPayloadParser), null);
+          //See code to see full function implementation
         }
 
         /// <summary>
@@ -402,64 +364,7 @@ namespace Elec
         /// <returns></returns>
         private PAYLOAD_HELPER BeginPayloadParser(byte[] fullPayload) 
         {
-            try
-            {
-                PAYLOAD_HELPER payloadHelper = (PAYLOAD_HELPER)fullPayload[0];
-
-                byte[] payload = new byte[fullPayload.Length - 1];
-            
-                Buffer.BlockCopy(fullPayload, 1, payload, 0, fullPayload.Length - 1);
-
-                switch (payloadHelper)
-                {
-                    case PAYLOAD_HELPER.SEND_TEXT:
-                        Task.Run(() => MessageBox.Show(payloadHelper.ToString() + " " + Encoding.UTF8.GetString(payload)));
-                        break;
-
-                    case PAYLOAD_HELPER.SET_LIMIT_DISTANCE:
-                        Task.Run(() => MessageBox.Show(payloadHelper.ToString() + " " + Encoding.UTF8.GetString(payload)));
-                        break;
-
-                    case PAYLOAD_HELPER.GET_LIMIT_DISTANCE:
-                        //https://www.educative.io/edpresso/how-to-convert-an-integer-into-a-specific-byte-array-in-cpp
-                        uint limitDistance = (uint) payload[0] << 24;
-                        limitDistance |= (uint) payload[1] << 16;
-                        limitDistance |= (uint)payload[2] << 8;
-                        limitDistance |= (uint) payload[3];
-                        currentDistanceLimit = limitDistance;
-
-                        Program.main.Invoke((MethodInvoker)(() =>
-                        {
-                            Program.main.label8.Text = $"{limitDistance.ToString()} mm";
-                        }));
-
-                        break;
-
-                    case PAYLOAD_HELPER.GET_DISTANCE_CAPTED:
-                        uint captedDistance = (uint)payload[0] << 24;
-                        captedDistance |= (uint)payload[1] << 16;
-                        captedDistance |= (uint)payload[2] << 8;
-                        captedDistance |= (uint)payload[3];
-
-                        Program.main.Invoke((MethodInvoker)(() =>
-                        {
-                            Program.main.label7.Text = $"Current distance : {captedDistance} mm";
-
-                            if(currentDistanceLimit > captedDistance)
-                                Program.main.guna2Shapes1.FillColor = System.Drawing.Color.Red;
-                            else
-                                Program.main.guna2Shapes1.FillColor = System.Drawing.Color.Green;
-
-                        }));  
-                        break;
-                }
-                return payloadHelper;
-            }
-            catch (Exception ex)
-            {
-                errorLog = ex.ToString();
-                return PAYLOAD_HELPER.EXCEPTION;
-            }
+          //See code to see full function implementation
         }
 
         /// <summary>
@@ -468,12 +373,7 @@ namespace Elec
         /// <param name="ar">IAsyncResult is an interface to get result from asynchronous calls. (Here type of payloads received)</param>
         private void EndPayloadParser(IAsyncResult ar) 
         {
-            PAYLOAD_HELPER payloadHelper = asyncPayloadParser.EndInvoke(ar);
-
-           /* if(payloadHelper == PAYLOAD_HELPER.EXCEPTION)
-                Helpers.WriteLog("An error occured : " + errorLog, Program.main.logsRichTextBox, Helpers.ERROR_COLOR);
-            else
-                Helpers.WriteLog("Payload parsed : " + payloadHelper.ToString(), Program.main.logsRichTextBox, Helpers.SUCCESS_COLOR);*/
+          //See code to see full function implementation
         }
     }
 }
