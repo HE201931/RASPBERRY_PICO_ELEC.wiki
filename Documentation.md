@@ -1,7 +1,9 @@
 ## Schemes 
 
+### Full header enumeration
 ![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/9.png?raw=true)
 
+### How interface & arduino communicates
 ![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/10.png?raw=true)
 
 ## Arduino
