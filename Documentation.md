@@ -13,7 +13,6 @@
 ### Notes
 
 * All functions are not explained (because their names are self-explanatory)
-* 
 
 ### Global variables
 
