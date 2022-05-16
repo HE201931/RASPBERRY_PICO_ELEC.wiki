@@ -6,7 +6,7 @@
 ### How interface & arduino communicates
 ![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/10.png?raw=true)
 
-## Arduino
+## Arduino (File : sketch_cleaned.ino)
 
 ### Notes
 * All functions are not explained (because their names are self-explanatory)
