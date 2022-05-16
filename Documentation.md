@@ -438,5 +438,6 @@ namespace Elec
 |[forum.arduino.cc](https://forum.arduino.cc/t/convert-a-float-to-a-series-of-bytes/176165/2) |forum.arduino.cc| Last seen : 16-05-2022 : 18h39|
 |[arduino.cc](https://www.arduino.cc/reference/en/language/functions/bits-and-bytes/bitread/) |arduino.cc| Last seen : 16-05-2022 : 18h39|
 |[Arduino emulated eeprom samples](https://github.com/earlephilhower/arduino-pico/tree/master/libraries/EEPROM/examples) |github.com| Last seen : 16-05-2022 : 18h39|
+|[pulseIn Function](https://www.arduino.cc/reference/en/language/functions/advanced-io/pulsein/) |arduino.cc| Last seen : 16-05-2022 : 18h39|
 
 Note : No source for C# code (all has been implemented without help)
