@@ -251,7 +251,7 @@ int send_text_serial_port(String text)
 
 ## Code explanation
 
-NONE
+Commented in source code
 
 # Sources 
 
