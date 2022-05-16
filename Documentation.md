@@ -248,8 +248,9 @@ int send_text_serial_port(String text)
 ```
 # How does it works ?
 
-![image](https://user-images.githubusercontent.com/71380301/168645169-5096b416-5f40-459b-987f-d8fbebd34a9b.png)
+![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/9.png?raw=true)
 
+![image](https://github.com/HE201931/RASPBERRY_PICO_ELEC/blob/main/IMG/10.png?raw=true)
 
 # Sources 
 
