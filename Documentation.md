@@ -115,8 +115,8 @@ void setup()
 
   pinMode(ALIM_SEG_2, OUTPUT);// PIN34 GP28 ALIM2 = AFFICHER 2
   digitalWrite(ALIM_SEG_2, HIGH);
-  
-  //Etats hauts sur les pin's car afficheur 7 segments à cathode commune ! -> si Anode commune, les mettre à LOW
+ 
+  //Set high state to turn off display segments (cathod)
   pinMode(PIN_SEGMENT_A, OUTPUT);
   digitalWrite(PIN_SEGMENT_A, HIGH); 
   pinMode(PIN_SEGMENT_B, OUTPUT);
