@@ -291,7 +291,7 @@ namespace Elec
         /// <param name="serialPort">Connected com port</param>
         internal PayloadSender(PAYLOAD_HELPER payloadType, object payload, SerialPort serialPort) 
         {
-          //See code to see full function implementation
+          //Have a look at the code to see the full implementation
         }
 
 
@@ -305,7 +305,7 @@ namespace Elec
         /// <returns>Return the type of payload sent</returns>
         private PAYLOAD_HELPER BeginPayloadSender(PAYLOAD_HELPER payloadType, object payload, SerialPort serialPort) 
         {
-          //See code to see full function implementation
+          //Have a look at the code to see the full implementation
         }
 
         /// <summary>
@@ -314,7 +314,7 @@ namespace Elec
         /// <param name="ar">IAsyncResult is an interface to get result from asynchronous calls. (Here type of payloads sent)</param>
         private void EndPayloadSender(IAsyncResult ar) 
         {
-          //See code to see full function implementation
+          //Have a look at the code to see the full implementation
         }
     }
 }
@@ -353,7 +353,7 @@ namespace Elec
         /// <param name="payload"></param>
         internal PayloadReceiver(byte[] payload) 
         {
-          //See code to see full function implementation
+          //Have a look at the code to see the full implementation
         }
 
         /// <summary>
@@ -364,7 +364,7 @@ namespace Elec
         /// <returns></returns>
         private PAYLOAD_HELPER BeginPayloadParser(byte[] fullPayload) 
         {
-          //See code to see full function implementation
+          //Have a look at the code to see the full implementation
         }
 
         /// <summary>
@@ -373,7 +373,7 @@ namespace Elec
         /// <param name="ar">IAsyncResult is an interface to get result from asynchronous calls. (Here type of payloads received)</param>
         private void EndPayloadParser(IAsyncResult ar) 
         {
-          //See code to see full function implementation
+          //Have a look at the code to see the full implementation
         }
     }
 }
