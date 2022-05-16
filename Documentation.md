@@ -251,9 +251,7 @@ int send_text_serial_port(String text)
 |Link|WebSite Name| Date |
 |---   |---	| --- |
 |[carnetdumaker](https://www.carnetdumaker.net/articles/mesurer-une-distance-avec-un-capteur-ultrason-hc-sr04-et-une-carte-arduino-genuino/) |carnetdumaker| Last seen : 16-05-2022 : 18h39|
-
 | [carnetdumaker](https://www.carnetdumaker.net/articles/utiliser-un-afficheur-7-segments-avec-une-carte-arduino-genuino/)|carnetdumaker| Last seen : 16-05-2022 : 18h39|
-
 |[forum.arduino.cc](https://forum.arduino.cc/t/convert-a-float-to-a-series-of-bytes/176165/2) |forum.arduino.cc| Last seen : 16-05-2022 : 18h39|
 
 
